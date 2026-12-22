@@ -68,26 +68,17 @@
         <div class="section-head reveal">
           <p class="eyebrow">Upcoming events</p>
           <h2>Event calendar</h2>
-          <p class="lede">The temple adds and updates events in its own Google Calendar. When the calendar is connected, it will show here and stay current automatically.</p>
+          <p class="lede">The temple adds and updates events in its own Google Calendar. New and changed events show here by themselves.</p>
         </div>
 
         <!-- GOOGLE CALENDAR
-          To show the temple calendar here:
-          1. In Google Calendar, open Settings for the temple calendar.
-          2. Under "Access permissions", tick "Make available to public".
-          3. Under "Integrate calendar", copy the embed code.
-          4. Replace the .empty-state block below with the <iframe> from the embed code,
-             inside <div class="calendar-frame reveal"> ... </div>.
-          Keep the time zone as America/Regina. The calendar must be public, not personal.
+          Embed code from the temple calendar (Settings → Integrate calendar).
+          The calendar must be public, not personal.
+          Time zone is America/Chicago, which is the same clock time as Regina.
+          If the calendar changes, paste the new embed code here.
         -->
-        <div class="empty-state reveal">
-          <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 14.5h2M13.5 14.5h2M8.5 17.5h2"/></svg></span>
-          <h3>The calendar is coming soon</h3>
-          <p>Weekly sessions continue as usual. For the latest ceremonies and gatherings, check our Facebook page or call the temple.</p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="visit.html#schedule">See the weekly schedule</a>
-            <a class="btn btn-outline" href="https://www.facebook.com/p/Sadhananda-Buddhist-Vihara-100080033719318" target="_blank" rel="noopener">Follow on Facebook</a>
-          </div>
+        <div class="calendar-frame reveal">
+          <iframe src="https://calendar.google.com/calendar/embed?src=sadhananda.vihara%40gmail.com&amp;ctz=America%2FChicago" title="Sadhananda Buddhist Vihara event calendar" loading="lazy"></iframe>
         </div>
       </div>
     </section>

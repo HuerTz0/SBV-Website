@@ -23,7 +23,6 @@ The site is plain HTML, CSS and JavaScript. There is no build step.
 
 ## Pending content
 
-- **Event calendar:** `events.html` has an `.empty-state` block in the `#calendar` section. Replace it with the Google Calendar embed iframe inside `<div class="calendar-frame reveal">`. The steps are in the HTML comment there and in README under "Google Calendar".
 - **Library PDFs:** `assets/docs/` holds four sample PDFs, and `library.html` lists them with a "Sample files" note. The plan is a public Google Drive folder that the client fills with PDFs. The Library page embeds the folder, so new files appear with no code change. See "Library PDFs (Google Drive folder)".
 - **Photos:** the plan is for the client to upload photos to the temple Facebook page. A free SnapWidget gallery on `photos.html` shows them and updates by itself. See "Photo gallery (Facebook + SnapWidget)". Only publish photos the temple allows us to share.
 - **Fonts:** headings and body use Google Fonts.
@@ -37,6 +36,8 @@ The client updates events in Google Calendar, so no site edits are needed for ea
 3. Under **Integrate calendar**, copy the embed code.
 4. Paste the iframe into `events.html`, inside a `<div class="calendar-frame reveal">`, and remove the `.empty-state` block.
 5. Keep the time zone as `America/Regina`. Use a temple-only calendar, not a personal one.
+
+The temple calendar is connected in `events.html#calendar`. It embeds the temple Gmail account calendar (`sadhananda.vihara@gmail.com`), which must stay public. Events must be added to this calendar, not to a personal one. The embed code uses `ctz=America/Chicago`, which is the same clock time as Regina. If the embed code changes, paste the new `<iframe>` into `<div class="calendar-frame reveal">` in `events.html`.
 
 ## Library PDFs (Google Drive folder)
 
