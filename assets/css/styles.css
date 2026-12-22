@@ -1621,6 +1621,19 @@ blockquote.pull-quote {
   color: rgba(243, 227, 198, 0.58);
 }
 
+.footer-tax {
+  margin: 0;
+  padding-bottom: 22px;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: rgba(243, 227, 198, 0.7);
+}
+
+.footer-tax strong {
+  color: var(--gold-soft);
+  font-weight: 600;
+}
+
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
