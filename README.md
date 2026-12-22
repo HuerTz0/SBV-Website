@@ -23,7 +23,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step.
 ## Pending content
 
 - **Event calendar:** `events.html` has an `.empty-state` block in the `#calendar` section. Replace it with the Google Calendar embed iframe inside `<div class="calendar-frame reveal">`. The steps are in the HTML comment there and in README under "Google Calendar".
-- **Library PDFs:** put files in `assets/docs/` and add items with the `.library-list` / `.library-item` pattern shown in the HTML comment in `library.html`.
+- **Library PDFs:** `assets/docs/` holds four sample PDFs (placeholders for testing). Replace them with real texts and update the `.library-list` items in `library.html` (pattern shown in the HTML comment there). Delete the sample files and the "Sample files" note when real PDFs are ready.
 - **Photos:** put files in `assets/images/gallery/` and use the `.photo-grid` pattern shown in the HTML comment in `photos.html`. Only publish photos the temple allows us to share.
 - **Fonts:** headings and body use Google Fonts.
 
