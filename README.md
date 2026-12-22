@@ -17,13 +17,11 @@ Website for the **Sadhananda Buddhist Vihara** in Regina, Saskatchewan, Canada.
 - `assets/css/styles.css` — all styles
 - `assets/js/script.js` — mobile menu, today's schedule highlight, scroll reveal
 - `assets/images/` — photos and favicon
-- `assets/docs/` — sample library PDFs (placeholders for testing)
 
 The site is plain HTML, CSS and JavaScript. There is no build step.
 
 ## Pending content
 
-- **Library PDFs:** `assets/docs/` holds four sample PDFs, and `library.html` lists them with a "Sample files" note. The plan is a public Google Drive folder that the client fills with PDFs. The Library page embeds the folder, so new files appear with no code change. See "Library PDFs (Google Drive folder)".
 - **Photos:** the plan is for the client to upload photos to the temple Facebook page. A free SnapWidget gallery on `photos.html` shows them and updates by itself. See "Photo gallery (Facebook + SnapWidget)". Only publish photos the temple allows us to share.
 - **Fonts:** headings and body use Google Fonts.
 
@@ -41,7 +39,12 @@ The temple calendar is connected in `events.html#calendar`. It embeds the temple
 
 ## Library PDFs (Google Drive folder)
 
-The client keeps the library PDFs in a public Google Drive folder. The Library page embeds the folder list, so the client adds or removes PDFs in Drive and the page updates by itself. No code edit is needed for each new text.
+The client keeps the library PDFs in a public Google Drive folder named **Library PDFs**. The Library page embeds the folder list, so the client adds or removes PDFs in Drive and the page updates by itself. No code edit is needed for each new text.
+
+- Folder link: `https://drive.google.com/drive/folders/1CW89kkKnZVqNDubVgXVNpX6GErds-_Xq`
+- Folder ID: `1CW89kkKnZVqNDubVgXVNpX6GErds-_Xq`
+- The page has a Drive embed (`#list` view) in `.library-frame` and a button below it that opens the folder.
+- The sample PDFs and the sample list were removed from the site.
 
 **Client steps**
 
@@ -53,15 +56,14 @@ The client keeps the library PDFs in a public Google Drive folder. The Library p
 
 **Developer steps (one time)**
 
-1. Copy the folder ID: the string after `/folders/` in the folder link.
-2. In `library.html`, replace the sample list and the "Sample files" note with the Drive folder embed inside the library section:
+This is done. The embed in `library.html` is:
    ```html
-   <div class="calendar-frame reveal">
-     <iframe src="https://drive.google.com/embeddedfolderview?id=FOLDER_ID#list" title="Sadhananda Buddhist Vihara library" loading="lazy" style="height: 520px;"></iframe>
+   <div class="library-frame reveal">
+     <iframe src="https://drive.google.com/embeddedfolderview?id=1CW89kkKnZVqNDubVgXVNpX6GErds-_Xq#list" title="Sadhananda Buddhist Vihara library PDFs" loading="lazy"></iframe>
    </div>
    ```
-3. The embed does not show PDFs from `assets/docs/`. If the Drive folder replaces the sample list, delete the four sample PDFs in `assets/docs/`.
-4. Test in a private browser window (not signed in to Google). If the embed does not load, replace it with a button that opens the folder: `<a class="btn btn-primary" href="DRIVE_FOLDER_LINK" target="_blank" rel="noopener">Open the library folder</a>`.
+To switch to a different folder, copy its ID (the string after `/folders/` in the link) into the iframe `src` and into the button link below it.
+3. Test in a private browser window (not signed in to Google). The button below the embed opens the folder directly if the embed does not load.
 
 **Notes**
 

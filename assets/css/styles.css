@@ -1438,6 +1438,22 @@ blockquote.pull-quote {
   border: 0;
 }
 
+/* Google Drive library frame ---------------------------------------------- */
+.library-frame {
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  background: var(--paper);
+}
+
+.library-frame iframe {
+  display: block;
+  width: 100%;
+  height: 380px;
+  border: 0;
+}
+
 /* Library list ----------------------------------------------------------- */
 .library-list {
   display: grid;
@@ -1877,6 +1893,10 @@ blockquote.pull-quote {
 
   .calendar-frame iframe {
     height: 560px;
+  }
+
+  .library-frame iframe {
+    height: 320px;
   }
 
   .cta-band {

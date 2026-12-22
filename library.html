@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Library — Sadhananda Buddhist Vihara | Regina, SK</title>
-  <meta name="description" content="The digital library of Sadhananda Buddhist Vihara in Regina: Buddhist scriptures and texts as PDF files. The library page is live with sample files while the real texts are prepared.">
+  <meta name="description" content="The digital library of Sadhananda Buddhist Vihara in Regina: Buddhist scriptures and texts as PDF files in a shared Google Drive folder.">
   <meta name="theme-color" content="#35120e">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,7 +57,7 @@
         <div class="page-hero-content">
           <p class="eyebrow eyebrow-light">Library</p>
           <h1>Scriptures &amp; teachings</h1>
-          <p class="page-hero-lead">A digital library of Buddhist scriptures and texts. Sample PDF files are shown while the temple prepares the real texts.</p>
+          <p class="page-hero-lead">A digital library of Buddhist scriptures and texts. Open any PDF to read it in your browser or download it.</p>
         </div>
       </div>
     </section>
@@ -68,39 +68,22 @@
         <div class="section-head reveal">
           <p class="eyebrow">Digital library</p>
           <h2>Browse the library</h2>
-          <p class="lede">These sample PDF files show how the library works. They are placeholders and will be replaced with the temple's own texts.</p>
+          <p class="lede">The temple keeps its PDF texts in a shared Google Drive folder. The list below shows the current files. New texts appear here by themselves.</p>
         </div>
 
-        <div class="note reveal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
-          <div><strong>Sample files.</strong> The PDFs below are placeholders to test the library. They are not real scripture texts. To share a text with the library, <a href="contact.html">contact the temple</a> or call <a href="tel:+13062094207">(306) 209-4207</a>.</div>
-        </div>
-
-        <!-- ADD A PDF
-          To add a file:
-          1. Put the PDF in assets/docs/.
-          2. Copy one item below inside the library-list and change the title,
-             description, and file path. Delete the sample items when real files are ready.
-          Only add files that the temple allows us to share.
+        <!-- GOOGLE DRIVE LIBRARY
+          Files live in the public Drive folder "Library PDFs"
+          (drive.google.com/drive/folders/1CW89kkKnZVqNDubVgXVNpX6GErds-_Xq).
+          The client adds or removes PDFs in Drive; the list updates by itself.
+          The folder must stay shared as "Anyone with the link" (Viewer).
+          To change the folder, replace the ID in the iframe src and the link below.
         -->
-        <ul class="library-list mt-32">
-          <li class="library-item">
-            <div><strong>Sample Sutta (PDF demo)</strong><span>Suttas &amp; chants · A placeholder file for a discourse. Replace it with a real text.</span></div>
-            <a class="btn btn-outline btn-small" href="assets/docs/sample-sutta.pdf" target="_blank" rel="noopener">Open PDF</a>
-          </li>
-          <li class="library-item">
-            <div><strong>Sample Chanting Text (PDF demo)</strong><span>Suttas &amp; chants · A placeholder file for a chanting text. Replace it with a real text.</span></div>
-            <a class="btn btn-outline btn-small" href="assets/docs/sample-chanting.pdf" target="_blank" rel="noopener">Open PDF</a>
-          </li>
-          <li class="library-item">
-            <div><strong>Sample Dhamma Book (PDF demo)</strong><span>Dhamma books · A placeholder file for a book or teaching. Replace it with a real text.</span></div>
-            <a class="btn btn-outline btn-small" href="assets/docs/sample-dhamma-book.pdf" target="_blank" rel="noopener">Open PDF</a>
-          </li>
-          <li class="library-item">
-            <div><strong>Sample Visitor Guide (PDF demo)</strong><span>Temple guides · A placeholder file for a visitor guide. Replace it with a real text.</span></div>
-            <a class="btn btn-outline btn-small" href="assets/docs/sample-visitor-guide.pdf" target="_blank" rel="noopener">Open PDF</a>
-          </li>
-        </ul>
+        <div class="library-frame reveal">
+          <iframe src="https://drive.google.com/embeddedfolderview?id=1CW89kkKnZVqNDubVgXVNpX6GErds-_Xq#list" title="Sadhananda Buddhist Vihara library PDFs" loading="lazy"></iframe>
+        </div>
+        <div class="btn-row mt-32">
+          <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1CW89kkKnZVqNDubVgXVNpX6GErds-_Xq" target="_blank" rel="noopener">Open the library folder on Google Drive</a>
+        </div>
       </div>
     </section>
 
