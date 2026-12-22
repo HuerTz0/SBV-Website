@@ -8,8 +8,8 @@ Website for the **Sadhananda Buddhist Vihara** in Regina, Saskatchewan, Canada.
 - `about.html` — About the Vihara: story, mission, resident monks, working committee, community
 - `visit.html` — Schedule, first visit, location
 - `events.html` — Google Calendar event view, weekly practice and annual festivals
-- `library.html` — Digital library of scriptures (PDFs pending)
-- `photos.html` — Photo archives (photos pending)
+- `library.html` — Digital library of scriptures (Google Drive folder embed)
+- `photos.html` — Photo archives (placeholder until the gallery is added)
 - `contact.html` — Contact, map, and ways to give
 
 ## Structure
@@ -23,7 +23,6 @@ The site is plain HTML, CSS and JavaScript. There is no build step.
 ## Pending content
 
 - **Photos:** the plan is for the client to upload photos to the temple Facebook page. A free SnapWidget gallery on `photos.html` shows them and updates by itself. See "Photo gallery (Facebook + SnapWidget)". Only publish photos the temple allows us to share.
-- **Fonts:** headings and body use Google Fonts.
 
 ## Google Calendar
 
@@ -62,8 +61,8 @@ This is done. The embed in `library.html` is:
      <iframe src="https://drive.google.com/embeddedfolderview?id=1CW89kkKnZVqNDubVgXVNpX6GErds-_Xq#list" title="Sadhananda Buddhist Vihara library PDFs" loading="lazy"></iframe>
    </div>
    ```
-To switch to a different folder, copy its ID (the string after `/folders/` in the link) into the iframe `src` and into the button link below it.
-3. Test in a private browser window (not signed in to Google). The button below the embed opens the folder directly if the embed does not load.
+   To switch to a different folder, copy its ID (the string after `/folders/` in the link) into the iframe `src` and into the button link below it.
+Test in a private browser window (not signed in to Google). The button below the embed opens the folder directly if the embed does not load.
 
 **Notes**
 
