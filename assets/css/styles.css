@@ -1665,6 +1665,25 @@ blockquote.pull-quote {
   margin: 0;
 }
 
+.motion-toggle {
+  margin-left: auto;
+  padding: 5px 14px;
+  font: inherit;
+  font-size: 0.78rem;
+  color: rgba(243, 227, 198, 0.78);
+  background: transparent;
+  border: 1px solid rgba(243, 227, 198, 0.32);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.motion-toggle:hover,
+.motion-toggle:focus-visible {
+  color: var(--gold-soft);
+  border-color: var(--gold-soft);
+}
+
 /* Reveal animation ------------------------------------------------------- */
 .js .reveal {
   opacity: 0;
@@ -1680,6 +1699,14 @@ blockquote.pull-quote {
 .js .reveal-delay-1 { transition-delay: 0.08s; }
 .js .reveal-delay-2 { transition-delay: 0.16s; }
 .js .reveal-delay-3 { transition-delay: 0.24s; }
+
+/* Animations turned off with the footer button */
+html.motion-off .reveal,
+html.motion-off .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
 
 /* Utilities -------------------------------------------------------------- */
 .mt-0 { margin-top: 0; }
@@ -1909,6 +1936,11 @@ blockquote.pull-quote {
 
   .footer-bottom {
     flex-direction: column;
+  }
+
+  .motion-toggle {
+    margin-left: 0;
+    align-self: flex-start;
   }
 }
 
