@@ -1707,6 +1707,12 @@ html.motion-off .reveal.is-visible {
   transition: none;
 }
 
+html.motion-off .primary-nav,
+html.motion-off .primary-nav.is-open,
+html.motion-off .nav-toggle span {
+  transition: none;
+}
+
 /* Utilities -------------------------------------------------------------- */
 .mt-0 { margin-top: 0; }
 .mb-0 { margin-bottom: 0; }
@@ -1744,18 +1750,42 @@ html.motion-off .reveal.is-visible {
     top: 100%;
     left: 0;
     right: 0;
-    display: none;
+    display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
-    padding: 14px 24px 24px;
+    max-height: 0;
+    padding: 0 24px;
+    overflow: hidden;
     background: var(--cream);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid transparent;
     box-shadow: 0 22px 34px -24px rgba(53, 18, 14, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: max-height 0.38s cubic-bezier(0.22, 0.8, 0.3, 1),
+      padding 0.38s cubic-bezier(0.22, 0.8, 0.3, 1),
+      opacity 0.26s ease,
+      transform 0.38s cubic-bezier(0.22, 0.8, 0.3, 1),
+      border-color 0.26s ease,
+      visibility 0s linear 0.38s;
   }
 
   .primary-nav.is-open {
-    display: flex;
+    max-height: 600px;
+    padding: 14px 24px 24px;
+    border-bottom-color: var(--line);
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition: max-height 0.38s cubic-bezier(0.22, 0.8, 0.3, 1),
+      padding 0.38s cubic-bezier(0.22, 0.8, 0.3, 1),
+      opacity 0.26s ease,
+      transform 0.38s cubic-bezier(0.22, 0.8, 0.3, 1),
+      border-color 0.26s ease,
+      visibility 0s linear 0s;
   }
 
   .primary-nav ul {
