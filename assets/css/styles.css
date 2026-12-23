@@ -1441,9 +1441,8 @@ blockquote.pull-quote {
 /* Google Drive library frame ---------------------------------------------- */
 .library-frame {
   overflow: hidden;
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
   background: var(--paper);
 }
 

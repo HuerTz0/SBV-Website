@@ -34,7 +34,7 @@ The client updates events in Google Calendar, so no site edits are needed for ea
 4. Paste the iframe into `events.html`, inside a `<div class="calendar-frame reveal">`, and remove the `.empty-state` block.
 5. Keep the time zone as `America/Regina`. Use a temple-only calendar, not a personal one.
 
-The temple calendar is connected in `events.html#calendar`. It embeds the temple Gmail account calendar (`sadhananda.vihara@gmail.com`), which must stay public. Events must be added to this calendar, not to a personal one. The embed code uses `ctz=America/Chicago`, which is the same clock time as Regina. If the embed code changes, paste the new `<iframe>` into `<div class="calendar-frame reveal">` in `events.html`.
+The temple calendar is connected in `events.html#calendar`. It embeds the temple Gmail account calendar (`sadhananda.vihara@gmail.com`), which must stay public. Events must be added to this calendar, not to a personal one. The embed code uses `ctz=America/Chicago`, which is the same clock time as Regina. The URL also has `showTitle=0`, `showTz=0`, `showPrint=0`, `showTabs=0` and `showCalendars=0` to hide the Google title, time zone, print icon, view tabs and calendar list. Google now ignores `bgcolor` and `color` on this embed, so the colours inside the frame stay Google's default. If the embed code changes, paste the new `<iframe>` into `<div class="calendar-frame reveal">` in `events.html`. A separate button below the frame, "Add to Google Calendar", opens `https://calendar.google.com/calendar/render?cid=sadhananda.vihara%40gmail.com` so a visitor can add the temple calendar to their own Google Calendar. Google's small "Add to Google Calendar" link inside the frame stays, because Google controls it.
 
 ## Library PDFs (Google Drive folder)
 
