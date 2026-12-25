@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Photo Archives — Sadhananda Buddhist Vihara | Regina, SK</title>
-  <meta name="description" content="Photo archives of Sadhananda Buddhist Vihara in Regina: photos from festivals, ceremonies and community gatherings. The gallery is being prepared.">
+  <meta name="description" content="Photo archives of Sadhananda Buddhist Vihara in Regina: photos from festivals, ceremonies and community gatherings.">
   <meta name="theme-color" content="#35120e">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=6">
+  <link rel="stylesheet" href="assets/css/styles.css?v=7">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -54,12 +54,11 @@
   <main id="main">
     <!-- Page hero -->
     <section class="page-hero">
-      <img class="hero-bg" src="assets/images/hero-shrine.jpg" alt="The temple shrine hall with a seated Buddha statue, lotus flowers and warm light">
       <div class="container">
         <div class="page-hero-content">
           <p class="eyebrow eyebrow-light">Photo archives</p>
           <h1>Moments from the Vihara</h1>
-          <p class="page-hero-lead">Photos from festivals, ceremonies and community gatherings. Albums will be added here from the temple's Facebook page.</p>
+          <p class="page-hero-lead">Photos from festivals, ceremonies and community gatherings at the temple. More photos will be added here later.</p>
         </div>
       </div>
     </section>
@@ -69,30 +68,34 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Photo gallery</p>
-          <h2>The photo archive is coming soon</h2>
-          <p class="lede">We are preparing the gallery. Photos of Vesak, Kathina and community events will be shown here.</p>
+          <h2>Moments from the temple</h2>
+          <p class="lede">A few photos from the Vihara and its community. More albums will be added here later.</p>
         </div>
 
         <!-- ADD PHOTOS
-          To add photos:
-          1. Put the image files in assets/images/gallery/ (create the folder if needed).
-          2. Replace the .empty-state block below with a grid like this:
-             <div class="photo-grid reveal">
-               <figure>
-                 <img src="assets/images/gallery/NAME.jpg" alt="Short description of the photo" loading="lazy">
-                 <figcaption>Short caption</figcaption>
-               </figure>
-             </div>
+          To add a photo:
+          1. Put the image file in assets/images/ (or assets/images/gallery/).
+          2. Add a figure inside the .photo-grid below:
+             <figure>
+               <img src="assets/images/NAME.jpg" alt="Short description of the photo" loading="lazy">
+               <figcaption>Short caption</figcaption>
+             </figure>
           Use photos that the temple allows us to publish. Keep file sizes small (under about 500 KB each).
+          When the SnapWidget gallery is ready, replace the .photo-grid with the embed code (see README).
         -->
-        <div class="empty-state reveal">
-          <span class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1.5 1.5 0 0 1 1.5 1.5V18A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9.5A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span>
-          <h3>Photos will appear here</h3>
-          <p>The temple shares photos from Vesak, Kathina and community events on its Facebook page. You can see them there now.</p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="https://www.facebook.com/p/Sadhananda-Buddhist-Vihara-100080033719318" target="_blank" rel="noopener">See photos on Facebook</a>
-            <a class="btn btn-outline" href="events.html">Events &amp; calendar</a>
-          </div>
+        <div class="photo-grid photo-grid-2 reveal">
+          <figure>
+            <img src="assets/images/community.jpg" alt="Members and friends of the Vihara gathered on the steps of the temple" loading="lazy">
+            <figcaption>The community gathered at the temple</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/images/monks.jpg" alt="Three Buddhist monks in robes standing together indoors" loading="lazy">
+            <figcaption>Monks of the Vihara</figcaption>
+          </figure>
+        </div>
+        <div class="btn-row mt-32 reveal">
+          <a class="btn btn-primary" href="https://www.facebook.com/p/Sadhananda-Buddhist-Vihara-100080033719318" target="_blank" rel="noopener">See more photos on Facebook</a>
+          <a class="btn btn-outline" href="events.html">Events &amp; calendar</a>
         </div>
       </div>
     </section>

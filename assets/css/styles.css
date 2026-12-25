@@ -415,7 +415,9 @@ ul {
   isolation: isolate;
   overflow: hidden;
   color: #fff;
-  background: var(--maroon-deep);
+  background:
+    radial-gradient(75% 110% at 88% 0%, rgba(185, 125, 34, 0.3) 0%, rgba(185, 125, 34, 0) 62%),
+    var(--maroon-deep);
 }
 
 .hero {
@@ -648,6 +650,10 @@ ul {
 
 .photo-frame-tall img {
   aspect-ratio: 4 / 4.4;
+}
+
+.photo-frame-portrait img {
+  aspect-ratio: 3 / 4;
 }
 
 .check-list {
@@ -1498,6 +1504,10 @@ blockquote.pull-quote {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 18px;
+}
+
+.photo-grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
 
 .photo-grid figure {
