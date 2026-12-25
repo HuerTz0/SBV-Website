@@ -230,6 +230,10 @@ ul {
   color: var(--gold-ink);
 }
 
+.nav-panel {
+  display: contents;
+}
+
 .primary-nav {
   display: flex;
   align-items: center;
@@ -1709,6 +1713,7 @@ html.motion-off .reveal.is-visible {
 
 html.motion-off .primary-nav,
 html.motion-off .primary-nav.is-open,
+html.motion-off .nav-panel,
 html.motion-off .nav-toggle span {
   transition: none;
 }
@@ -1750,12 +1755,8 @@ html.motion-off .nav-toggle span {
     top: 100%;
     left: 0;
     right: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-    max-height: 0;
-    padding: 0 24px;
+    display: grid;
+    grid-template-rows: 0fr;
     overflow: hidden;
     background: var(--cream);
     border-bottom: 1px solid transparent;
@@ -1764,8 +1765,7 @@ html.motion-off .nav-toggle span {
     visibility: hidden;
     transform: translateY(-10px);
     pointer-events: none;
-    transition: max-height 0.38s cubic-bezier(0.22, 0.8, 0.3, 1),
-      padding 0.38s cubic-bezier(0.22, 0.8, 0.3, 1),
+    transition: grid-template-rows 0.38s cubic-bezier(0.22, 0.8, 0.3, 1),
       opacity 0.26s ease,
       transform 0.38s cubic-bezier(0.22, 0.8, 0.3, 1),
       border-color 0.26s ease,
@@ -1773,19 +1773,35 @@ html.motion-off .nav-toggle span {
   }
 
   .primary-nav.is-open {
-    max-height: 600px;
-    padding: 14px 24px 24px;
+    grid-template-rows: 1fr;
+    max-height: calc(100vh - 100%);
+    max-height: calc(100dvh - 100%);
+    overflow-y: auto;
     border-bottom-color: var(--line);
     opacity: 1;
     visibility: visible;
     transform: none;
     pointer-events: auto;
-    transition: max-height 0.38s cubic-bezier(0.22, 0.8, 0.3, 1),
-      padding 0.38s cubic-bezier(0.22, 0.8, 0.3, 1),
+    transition: grid-template-rows 0.38s cubic-bezier(0.22, 0.8, 0.3, 1),
       opacity 0.26s ease,
       transform 0.38s cubic-bezier(0.22, 0.8, 0.3, 1),
       border-color 0.26s ease,
       visibility 0s linear 0s;
+  }
+
+  .nav-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    min-height: 0;
+    padding: 0 24px;
+    overflow: hidden;
+    transition: padding 0.38s cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+
+  .primary-nav.is-open .nav-panel {
+    padding: 14px 24px 24px;
   }
 
   .primary-nav ul {
