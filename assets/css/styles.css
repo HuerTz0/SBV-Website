@@ -721,6 +721,8 @@ ul {
 .card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 32px;
   background: var(--paper);
   border: 1px solid var(--line);
@@ -1996,6 +1998,34 @@ html.motion-off .nav-toggle span {
   .motion-toggle {
     margin-left: 0;
     align-self: flex-start;
+  }
+
+  /* Bigger tap areas for text links on phones */
+  .topbar a {
+    display: inline-block;
+    padding-block: 7px;
+    margin-block: -7px;
+  }
+
+  .card .card-link a {
+    display: inline-block;
+    padding-block: 10px;
+    margin-block: -10px;
+  }
+
+  .footer-list {
+    gap: 0;
+  }
+
+  .footer-list a {
+    display: block;
+    padding-block: 10px;
+  }
+
+  .footer-contact p a {
+    display: inline-block;
+    padding-block: 10px;
+    margin-block: -10px;
   }
 }
 
