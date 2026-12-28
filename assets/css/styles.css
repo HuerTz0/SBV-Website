@@ -506,6 +506,7 @@ ul {
   margin-top: 28px;
 }
 
+
 /* Hero ------------------------------------------------------------------- */
 .hero,
 .page-hero {
@@ -1550,58 +1551,6 @@ blockquote.pull-quote {
   height: auto;
   border: 0;
   background: #000;
-}
-
-.live-frame .live-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: clamp(32px, 5vw, 52px) clamp(22px, 4vw, 48px);
-}
-
-.live-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: var(--gold-pale);
-  color: var(--maroon);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.live-badge::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--maroon);
-}
-
-html:lang(bn) .live-badge,
-html:lang(th) .live-badge,
-html:lang(si) .live-badge {
-  letter-spacing: 0.02em;
-  text-transform: none;
-}
-
-.live-frame .live-empty h3 {
-  margin: 18px 0 10px;
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
-}
-
-.live-frame .live-empty p {
-  max-width: 560px;
-  color: var(--ink-soft);
-}
-
-.live-frame .live-empty .btn-row {
-  justify-content: center;
-  margin-top: 22px;
 }
 
 /* Google Calendar frame -------------------------------------------------- */

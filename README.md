@@ -26,19 +26,35 @@ The site is in English at the root (`index.html`, `about.html`, ...). Bengali, T
 
 ## Livestream
 
-The home page has a livestream section (`#livestream`), below the weekly schedule. It shows a placeholder now: "No live broadcast is running right now", with a Facebook button.
+The home page has a livestream section (`#livestream`), below the weekly schedule. It is connected to the temple YouTube channel **Sadhananda Vante** (`https://www.youtube.com/channel/UC92PACOK-sjWZtdnkxwoxUw`, handle `@SadhanandaVante`, channel ID `UC92PACOK-sjWZtdnkxwoxUw`).
 
-**To show a live broadcast or a video** (on the home page, in all 4 languages):
+- The section shows a card with a **Watch on YouTube** button that opens the channel. When the temple goes live, the live video is at the top of the channel, and it also shows with the `/live` link (`https://www.youtube.com/channel/UC92PACOK-sjWZtdnkxwoxUw/live`).
+- No site edit is needed for the client to go live. The client just starts a public broadcast on the channel.
+- The button link is in `index.html`, `bn/index.html`, `th/index.html` and `si/index.html` (search for `youtube.com/channel`).
 
-1. Open the video on YouTube (or the video post on Facebook).
-   - YouTube: click **Share → Embed → Copy**.
-   - Facebook: click **Share → Embed → Copy code**.
-2. In `index.html`, `bn/index.html`, `th/index.html` and `si/index.html`, find the `<!-- LIVESTREAM ... -->` comment in the livestream section.
-3. Delete the `<div class="live-empty">...</div>` block inside `<div class="live-frame">`.
-4. Paste the embed `<iframe>` in its place. For a YouTube channel live stream, use `https://www.youtube.com/embed/live_stream?channel=CHANNEL_ID` with the temple channel ID.
-5. Open the page and check that the video box loads on a phone and on a desktop. When the broadcast ends, put the `live-empty` block back.
+**To play the live broadcast inside the page during a broadcast (optional)**
 
-Notes: the embed must be public, not private or restricted. The site does not host the video; it only embeds the public player. The iframe fills the content width at a 16:9 shape. A pre-recorded YouTube video can go in the same place the same way.
+YouTube's channel live player shows "This video is unavailable" when the channel is not live. So the page shows the card by default. For a broadcast, the maintainer can put the player in the page for that time:
+
+1. In `index.html`, `bn/index.html`, `th/index.html` and `si/index.html`, find the `<!-- LIVESTREAM ... -->` comment in the livestream section.
+2. Delete the `<div class="empty-state">...</div>` block.
+3. Paste the `<div class="live-frame reveal">` with the iframe from the comment in its place.
+4. After the broadcast, delete the iframe and put the `empty-state` card back.
+
+The iframe for that is:
+
+```html
+<div class="live-frame reveal">
+  <iframe src="https://www.youtube.com/embed/live_stream?channel=UC92PACOK-sjWZtdnkxwoxUw" title="Sadhananda Buddhist Vihara YouTube livestream" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+```
+
+**Notes**
+
+- The channel broadcast must be public. Private or unlisted broadcasts do not show to visitors.
+- To show one past video in the page instead, use `https://www.youtube.com/embed/VIDEO_ID` (the `VIDEO_ID` is the part after `watch?v=` in the video link). Do this in all 4 language files.
+- To use a different channel, replace the channel ID in the button links and in the iframe in all 4 language files.
+- The site does not host the video; it only links to or embeds the public YouTube player.
 
 ## Structure
 
@@ -142,7 +158,7 @@ The client uses a GoDaddy domain. To point it at GitHub Pages:
 ## Details to confirm with the client
 
 - Native speaker review of the Bengali, Thai and Sinhala pages (wording and Buddhist terms).
-- Livestream: which platform the temple uses (YouTube channel or Facebook page), and the channel or page link. The home page shows the placeholder until the first embed is added.
+- Livestream: the temple YouTube channel is connected (Sadhananda Vante). Check with the client that this is the correct channel and that the temple can go live on it.
 
 - In-person donation times (the client document stops at "At the Vihara during…").
 - Whether CanadaHelps stays the main online giving option, and the tax-receipt wording.
