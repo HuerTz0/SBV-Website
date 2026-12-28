@@ -7,17 +7,19 @@
   var toggle = doc.querySelector('.nav-toggle');
   var nav = doc.getElementById('primary-nav');
   if (toggle && nav) {
+    var openLabel = toggle.getAttribute('data-open-label') || 'Open menu';
+    var closeLabel = toggle.getAttribute('data-close-label') || 'Close menu';
     var closeNav = function () {
       nav.classList.remove('is-open');
       toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Open menu');
+      toggle.setAttribute('aria-label', openLabel);
       doc.body.classList.remove('nav-open');
     };
 
     toggle.addEventListener('click', function () {
       var open = nav.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.setAttribute('aria-label', open ? closeLabel : openLabel);
       doc.body.classList.toggle('nav-open', open);
     });
 
@@ -71,7 +73,9 @@
     doc.documentElement.classList.toggle('motion-off', motionOff);
     if (motionBtn) {
       motionBtn.setAttribute('aria-pressed', motionOff ? 'true' : 'false');
-      motionBtn.textContent = motionOff ? 'Turn animations on' : 'Turn animations off';
+      motionBtn.textContent = motionOff
+        ? (motionBtn.getAttribute('data-on-label') || 'Turn animations on')
+        : (motionBtn.getAttribute('data-off-label') || 'Turn animations off');
     }
   };
   syncMotion();

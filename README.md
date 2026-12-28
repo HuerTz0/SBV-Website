@@ -12,11 +12,40 @@ Website for the **Sadhananda Buddhist Vihara** in Regina, Saskatchewan, Canada.
 - `photos.html` — Photo archives (small gallery; SnapWidget gallery planned)
 - `contact.html` — Contact, map, and ways to give
 
+## Languages (English, Bengali, Thai, Sinhala)
+
+The site is in English at the root (`index.html`, `about.html`, ...). Bengali, Thai and Sinhala copies of all 7 pages are in `bn/`, `th/` and `si/` with the same file names (`bn/index.html`, `th/about.html`, `si/contact.html`, and so on).
+
+- Every page has a language switcher in the top bar: EN, বাংলা, ไทย, සිංහල. It opens the same page in the other language.
+- The 7 files in each language folder have the same structure, ids and links as the English page. Asset links use `../assets/...`.
+- `assets/css/styles.css` sets the Noto fonts and line height for Bengali, Thai and Sinhala (`html:lang(bn)`, `html:lang(th)`, `html:lang(si)`). The Noto font families load from Google Fonts in every page.
+- `assets/js/script.js` reads the menu and animation button words from `data-open-label`, `data-close-label`, `data-on-label` and `data-off-label` on the buttons, so the script works in every language.
+- The Google Calendar, Google Drive library, photos, map and livestream are shared by all languages. Change them in all 4 language files of the page (for example `index.html`, `bn/index.html`, `th/index.html`, `si/index.html`).
+- When the English text changes, change the same text in `bn/`, `th/` and `si/` too. Do not edit only one language.
+- The Bengali, Thai and Sinhala text was translated from the English. Ask a native speaker of each language to check the wording before the site goes public.
+
+## Livestream
+
+The home page has a livestream section (`#livestream`), below the weekly schedule. It shows a placeholder now: "No live broadcast is running right now", with a Facebook button.
+
+**To show a live broadcast or a video** (on the home page, in all 4 languages):
+
+1. Open the video on YouTube (or the video post on Facebook).
+   - YouTube: click **Share → Embed → Copy**.
+   - Facebook: click **Share → Embed → Copy code**.
+2. In `index.html`, `bn/index.html`, `th/index.html` and `si/index.html`, find the `<!-- LIVESTREAM ... -->` comment in the livestream section.
+3. Delete the `<div class="live-empty">...</div>` block inside `<div class="live-frame">`.
+4. Paste the embed `<iframe>` in its place. For a YouTube channel live stream, use `https://www.youtube.com/embed/live_stream?channel=CHANNEL_ID` with the temple channel ID.
+5. Open the page and check that the video box loads on a phone and on a desktop. When the broadcast ends, put the `live-empty` block back.
+
+Notes: the embed must be public, not private or restricted. The site does not host the video; it only embeds the public player. The iframe fills the content width at a 16:9 shape. A pre-recorded YouTube video can go in the same place the same way.
+
 ## Structure
 
 - `assets/css/styles.css` — all styles
-- `assets/js/script.js` — mobile menu, today's schedule highlight, scroll reveal
+- `assets/js/script.js` — mobile menu, today's schedule highlight, scroll reveal, translated button labels
 - `assets/images/` — photos and favicon
+- `bn/`, `th/`, `si/` — Bengali, Thai and Sinhala copies of the 7 pages
 
 The site is plain HTML, CSS and JavaScript. There is no build step.
 
@@ -111,6 +140,9 @@ The client uses a GoDaddy domain. To point it at GitHub Pages:
 - After DNS updates, tick **Enforce HTTPS**.
 
 ## Details to confirm with the client
+
+- Native speaker review of the Bengali, Thai and Sinhala pages (wording and Buddhist terms).
+- Livestream: which platform the temple uses (YouTube channel or Facebook page), and the channel or page link. The home page shows the placeholder until the first embed is added.
 
 - In-person donation times (the client document stops at "At the Vihara during…").
 - Whether CanadaHelps stays the main online giving option, and the tax-receipt wording.
