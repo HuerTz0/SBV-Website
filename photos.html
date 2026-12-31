@@ -80,29 +80,21 @@
           <p class="lede">A few photos from the Vihara and its community. More albums will be added here later.</p>
         </div>
 
-        <!-- ADD PHOTOS
-          To add a photo:
-          1. Put the image file in assets/images/ (or assets/images/gallery/).
-          2. Add a figure inside the .photo-grid below:
-             <figure>
-               <img src="assets/images/NAME.jpg" alt="Short description of the photo" loading="lazy">
-               <figcaption>Short caption</figcaption>
-             </figure>
-          Use photos that the temple allows us to publish. Keep file sizes small (under about 500 KB each).
-          When the SnapWidget gallery is ready, replace the .photo-grid with the embed code (see README).
+        <!-- GOOGLE DRIVE PHOTOS
+          Photos live in the public Drive folder "Photos and Videos"
+          (drive.google.com/drive/folders/1Gaq1-oyniTZMKmD5-SVEwgR-sqY_dL1h).
+          The client adds or removes photos in Drive; the gallery updates by itself.
+          The folder must stay shared as "Anyone with the link" (Viewer).
+          To change the folder, replace the ID in the iframe src and the link below.
         -->
-        <div class="photo-grid photo-grid-2 reveal">
-          <figure>
-            <img src="assets/images/community.jpg" alt="Members and friends of the Vihara gathered on the steps of the temple" loading="lazy">
-            <figcaption>The community gathered at the temple</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/images/monks.jpg" alt="Three Buddhist monks in robes standing together indoors" loading="lazy">
-            <figcaption>Monks of the Vihara</figcaption>
-          </figure>
+        <div class="library-frame reveal">
+          <iframe src="https://drive.google.com/embeddedfolderview?id=1Gaq1-oyniTZMKmD5-SVEwgR-sqY_dL1h#grid" title="Sadhananda Buddhist Vihara photos" loading="lazy"></iframe>
+        </div>
+        <div class="btn-row mt-32">
+          <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1Gaq1-oyniTZMKmD5-SVEwgR-sqY_dL1h" target="_blank" rel="noopener">Open the photos folder on Google Drive</a>
         </div>
         <div class="btn-row mt-32 reveal">
-          <a class="btn btn-primary" href="https://www.facebook.com/p/Sadhananda-Buddhist-Vihara-100080033719318" target="_blank" rel="noopener">See more photos on Facebook</a>
+          <a class="btn btn-outline" href="https://www.facebook.com/p/Sadhananda-Buddhist-Vihara-100080033719318" target="_blank" rel="noopener">See more photos on Facebook</a>
           <a class="btn btn-outline" href="events.html">Events &amp; calendar</a>
         </div>
       </div>

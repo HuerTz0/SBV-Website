@@ -9,7 +9,7 @@ Website for the **Sadhananda Buddhist Vihara** in Regina, Saskatchewan, Canada.
 - `visit.html` — Schedule, first visit, location
 - `events.html` — Google Calendar event view, weekly practice and annual festivals
 - `library.html` — Digital library of scriptures (Google Drive folder embed)
-- `photos.html` — Photo archives (small gallery; SnapWidget gallery planned)
+- `photos.html` — Photo archives (photo gallery from a Google Drive folder)
 - `contact.html` — Contact, map, and ways to give
 
 ## Languages (English, Bengali, Thai, Sinhala)
@@ -105,7 +105,7 @@ The site is plain HTML, CSS and JavaScript. There is no build step.
 
 ## Pending content
 
-- **Photos:** `photos.html` shows two real photos now (`community.jpg`, `monks.jpg`). For the full gallery, the plan is for the client to upload photos to the temple Facebook page. A free SnapWidget gallery on `photos.html` shows them and updates by itself. See "Photo gallery (Facebook + SnapWidget)". Only publish photos the temple allows us to share.
+- **Photos:** `photos.html` shows the photos from the public Google Drive folder "Photos and Videos" (`1Gaq1-oyniTZMKmD5-SVEwgR-sqY_dL1h`). The client uploads photos to the folder and the gallery updates by itself. See "Photo gallery (Google Drive folder)". Only publish photos the temple allows us to share.
 
 ## Google Calendar
 
@@ -153,35 +153,46 @@ Test in a private browser window (not signed in to Google). The button below the
 - The embedded folder view is an old, undocumented Google address. It can change or fail in some browsers. Keep the button fallback in mind.
 - The list has Google's plain look, not the site's look. A click on a file opens it on Google Drive in a new tab.
 
-## Photo gallery (Facebook + SnapWidget)
+## Photo gallery (Google Drive folder)
+The client keeps the temple photos in a public Google Drive folder named **Photos and Videos**. The Photos page embeds the folder as a thumbnail grid, so the client adds or removes photos in Drive and the page updates by itself. No code edit is needed for each new photo.
 
-The client uploads photos to the temple Facebook page, as she does now. A free SnapWidget gallery on `photos.html` shows those photos and updates by itself.
+- Folder link: `https://drive.google.com/drive/folders/1Gaq1-oyniTZMKmD5-SVEwgR-sqY_dL1h`
+- Folder ID: `1Gaq1-oyniTZMKmD5-SVEwgR-sqY_dL1h`
+- The page has a Drive embed (`#grid` view) in `.library-frame` and a button below it that opens the folder. The Facebook button stays as a backup.
+- The two site photos (`community.jpg`, `monks.jpg`) are still on the home and about pages. The Photos page uses only the Drive folder now.
 
 **Client steps**
 
-1. Post the photos on the Sadhananda Buddhist Vihara Facebook page (a public album or the page's photo timeline).
-2. Go to [snapwidget.com](https://snapwidget.com) and sign in with the Facebook account that manages the temple page. Choose the free plan (no card needed).
-3. Create a Facebook widget: pick the temple page or the album, choose a grid layout, and adjust the colours and size. Copy the embed code.
-4. Send the embed code to the maintainer once. After that, upload new photos to Facebook only. New photos appear on the site in about 15 minutes.
+1. Sign in to Google Drive with the temple Gmail account (`sadhananda.vihara@gmail.com`).
+2. Create a folder, for example `Photos and Videos`, or use the current folder.
+3. Right-click the folder, open **Share**, and set **General access** to **Anyone with the link** as **Viewer**. Copy the link.
+4. Upload the photos to the folder. Use clear file names, because visitors see the file names under each thumbnail. Later, add or remove photos in Drive only.
+5. Send the folder link to the maintainer once.
 
 **Developer steps (one time)**
 
-1. Paste the SnapWidget embed code in the gallery section of `photos.html` and replace the `.photo-grid`. Keep the Facebook button under the gallery as a backup.
-2. Check that the widget fits the content width on a phone and on a desktop. Add a wrapper style if the embed has a fixed width.
-3. Test in a private browser window. If the widget box is empty, check that the Facebook page is public and not restricted by country or age.
+This is done. The embed in `photos.html`, `bn/photos.html`, `th/photos.html` and `si/photos.html` is:
+   ```html
+   <div class="library-frame reveal">
+     <iframe src="https://drive.google.com/embeddedfolderview?id=1Gaq1-oyniTZMKmD5-SVEwgR-sqY_dL1h#grid" title="Sadhananda Buddhist Vihara photos" loading="lazy"></iframe>
+   </div>
+   ```
+   To switch to a different folder, copy its ID (the string after `/folders/` in the link) into the iframe `src` and into the folder links in all 4 language files.
+Test in a private browser window (not signed in to Google). The button below the embed opens the folder directly if the embed does not load.
 
 **Notes**
 
-- The free SnapWidget plan shows a small SnapWidget credit.
-- If SnapWidget has a problem, the gallery box is empty for a while. The Facebook button still works.
-- If the client does not want to use Facebook, SnapWidget can also host the photos: the client uploads to a SnapWidget gallery and the same embed shows it.
-- To update the page by hand instead, put files in `assets/images/` (or `assets/images/gallery/`) and add a `figure` to the `.photo-grid` in `photos.html`; the pattern is in the HTML comment there. Keep each file under about 500 KB.
+- The folder must stay shared as **Anyone with the link** to view, or visitors see nothing.
+- The embedded folder view is an old, undocumented Google address. It can change or fail in some browsers. Keep the button fallback in mind.
+- The grid shows the file names under the thumbnails. A click on a photo or video opens it on Google Drive in a new tab.
+- Only publish photos the temple allows us to share.
+- To add a photo by hand instead, put the file in `assets/images/` (or `assets/images/gallery/`) and add a `figure` to a `.photo-grid` div in `photos.html`. Keep each file under about 500 KB.
 
 ## Donations and security
 
 - Online gifts use the CanadaHelps page. The site only links to CanadaHelps and never collects or stores card details.
 - Do not add a card form or password/API keys to these files. Everything in a static site is public.
-- The site has no login or upload feature. The client uploads PDFs in Google Drive, photos on Facebook or SnapWidget, and translations in a shared Google Sheet. The site only reads public links, and no API keys go into these files.
+- The site has no login or upload feature. The client uploads PDFs and photos in Google Drive, and translations in a shared Google Sheet. The site only reads public links, and no API keys go into these files.
 - External links use `rel="noopener"`.
 
 ## Domain and email (GoDaddy)

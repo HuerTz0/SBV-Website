@@ -80,29 +80,21 @@
           <p class="lede" data-t="photos-019">বিহার ও এর সম্প্রদায়ের কয়েকটি ছবি। পরে আরও অ্যালবাম এখানে যোগ করা হবে।</p>
         </div>
 
-        <!-- ADD PHOTOS
-          To add a photo:
-          1. Put the image file in assets/images/ (or assets/images/gallery/).
-          2. Add a figure inside the .photo-grid below:
-             <figure>
-               <img src="assets/images/NAME.jpg" alt="Short description of the photo" loading="lazy">
-               <figcaption>Short caption</figcaption>
-             </figure>
-          Use photos that the temple allows us to publish. Keep file sizes small (under about 500 KB each).
-          When the SnapWidget gallery is ready, replace the .photo-grid with the embed code (see README).
+        <!-- GOOGLE DRIVE PHOTOS
+          Photos live in the public Drive folder "Photos and Videos"
+          (drive.google.com/drive/folders/1Gaq1-oyniTZMKmD5-SVEwgR-sqY_dL1h).
+          The client adds or removes photos in Drive; the gallery updates by itself.
+          The folder must stay shared as "Anyone with the link" (Viewer).
+          To change the folder, replace the ID in the iframe src and the link below.
         -->
-        <div class="photo-grid photo-grid-2 reveal">
-          <figure>
-            <img src="../assets/images/community.jpg" alt="বিহারের সদস্য ও বন্ধুরা মন্দিরের সিঁড়িতে জমায়েত হয়েছেন" loading="lazy">
-            <figcaption data-t="photos-020">মন্দিরে জমায়েত সম্প্রদায়</figcaption>
-          </figure>
-          <figure>
-            <img src="../assets/images/monks.jpg" alt="তিন বৌদ্ধ ভিক্ষু গেরুয়া পোশাকে ঘরের ভেতর একসঙ্গে দাঁড়িয়ে আছেন" loading="lazy">
-            <figcaption data-t="photos-021">বিহারের ভিক্ষুরা</figcaption>
-          </figure>
+        <div class="library-frame reveal">
+          <iframe src="https://drive.google.com/embeddedfolderview?id=1Gaq1-oyniTZMKmD5-SVEwgR-sqY_dL1h#grid" title="Sadhananda Buddhist Vihara ছবি" loading="lazy"></iframe>
+        </div>
+        <div class="btn-row mt-32">
+          <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1Gaq1-oyniTZMKmD5-SVEwgR-sqY_dL1h" target="_blank" rel="noopener" data-t="photos-042">Google Drive-এ ছবির ফোল্ডার খুলুন</a>
         </div>
         <div class="btn-row mt-32 reveal">
-          <a class="btn btn-primary" href="https://www.facebook.com/p/Sadhananda-Buddhist-Vihara-100080033719318" target="_blank" rel="noopener" data-t="photos-022">Facebook-এ আরও ছবি দেখুন</a>
+          <a class="btn btn-outline" href="https://www.facebook.com/p/Sadhananda-Buddhist-Vihara-100080033719318" target="_blank" rel="noopener" data-t="photos-022">Facebook-এ আরও ছবি দেখুন</a>
           <a class="btn btn-outline" href="events.html" data-t="photos-023">অনুষ্ঠান ও ক্যালেন্ডার</a>
         </div>
       </div>
