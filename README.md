@@ -40,8 +40,8 @@ The Bengali, Thai and Sinhala pages are hand-written in `bn/`, `th/` and `si/`. 
 **Client steps (one time, about 10 minutes)**
 
 1. Sign in to Google with the temple account (`sadhananda.vihara@gmail.com`).
-2. Go to [sheets.google.com](https://sheets.google.com) and start a blank spreadsheet. Name it `SBV Website Translations`.
-3. Import the 7 CSV files from the `translations/` folder in the site files, one per tab: **File → Import → Upload** → pick a file (for example `index.csv`) → **Insert new sheet(s)** → **Import data**. Rename each new tab so its name is exactly the page name in lowercase: `index`, `about`, `visit`, `events`, `library`, `photos`, `contact` (no `.csv` at the end).
+2. Upload `SBV-Website-Translations.xlsx` from the `translations/` folder in the site files to Google Drive (or open the folder in Drive if it is already there). Right-click the file and choose **Open with → Google Sheets**.
+3. In Google Sheets, click **File → Save as Google Sheets**. Name the copy `SBV Website Translations`. The file already has the 7 tabs named `index`, `about`, `visit`, `events`, `library`, `photos`, `contact`. Do not rename or move the tabs.
 4. Click **Share**, set **General access** to **Anyone with the link** and **Viewer**. Copy the link and send it to the maintainer once.
 5. To change a word, open the tab for that page, find the row by the English text in the `en` column, type the new words in the `bn`, `th` or `si` column, and press Enter. Google Sheets saves the change by itself. Reload the page to see it.
 6. Keep the header row and the `key` column as they are. Do not delete or move the `key` column.
@@ -58,7 +58,7 @@ The Bengali, Thai and Sinhala pages are hand-written in `bn/`, `th/` and `si/`. 
 - The site reads the sheet through Google's public chart API (`/gviz/tq`). No API key or account is used, and the site never writes to the sheet.
 - `data-page="..."` on the `translations.js` script tag picks the sheet tab. `data-t="page-001"` on an element is its key. `data-t-attr="content"` on a meta tag means "replace this attribute, not the text".
 - When new text is added to a translated page, give the element a new `data-t` key in the same place in `bn/`, `th/` and `si/`, and add the matching row to the sheet.
-- The CSV files in `translations/` are the starting template. The site does not read them.
+- `SBV-Website-Translations.xlsx` in `translations/` is the starting template. The site does not read it; the site reads the Google Sheet.
 
 ## Livestream
 
@@ -98,7 +98,7 @@ The iframe for that is:
 - `assets/js/script.js` — mobile menu, today's schedule highlight, scroll reveal, translated button labels
 - `assets/js/translations.js` — loads the hand-typed translations from the Google Sheet (when connected)
 - `assets/images/` — photos and favicon
-- `translations/` — CSV templates (one per page) for the Google Sheet tabs
+- `translations/` — `SBV-Website-Translations.xlsx`, the starting spreadsheet for the Google Sheet (7 tabs, one per page)
 - `bn/`, `th/`, `si/` — Bengali, Thai and Sinhala copies of the 7 pages
 
 The site is plain HTML, CSS and JavaScript. There is no build step.
