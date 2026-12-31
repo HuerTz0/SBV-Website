@@ -24,6 +24,42 @@ The site is in English at the root (`index.html`, `about.html`, ...). Bengali, T
 - When the English text changes, change the same text in `bn/`, `th/` and `si/` too. Do not edit only one language.
 - The Bengali, Thai and Sinhala text was translated from the English. Ask a native speaker of each language to check the wording before the site goes public.
 
+## Manual translations (Google Sheet)
+
+The Bengali, Thai and Sinhala pages are hand-written in `bn/`, `th/` and `si/`. The temple or a volunteer can change the translated words in a Google Sheet, without touching code or calling a developer. Each page keeps its own text in the HTML; a connected sheet overrides it. English pages never change from the sheet.
+
+**How it works**
+
+- One Google Sheet, one tab per page. Tab names must be `index`, `about`, `visit`, `events`, `library`, `photos`, `contact`.
+- Each tab has five columns: `key`, `en`, `bn`, `th`, `si`. `key` and `en` are for reference; type the translation in the `bn`, `th` or `si` cell.
+- `assets/js/translations.js` reads the sheet when a translated page opens and puts the cell words in place. A changed cell shows on the next page load.
+- If the sheet is offline, or a cell is empty, the page keeps the text it had in the HTML. The sheet can only replace text; it cannot make a page blank.
+- The sheet covers visible page text plus the page title and meta description. Phone number, address, email, and the names of the monks and committee stay in the HTML.
+- Text that is the same in all four languages (for example the address and the phone number) is not in the sheet.
+
+**Client steps (one time, about 10 minutes)**
+
+1. Sign in to Google with the temple account (`sadhananda.vihara@gmail.com`).
+2. Go to [sheets.google.com](https://sheets.google.com) and start a blank spreadsheet. Name it `SBV Website Translations`.
+3. Import the 7 CSV files from the `translations/` folder in the site files, one per tab: **File → Import → Upload** → pick a file (for example `index.csv`) → **Insert new sheet(s)** → **Import data**. Rename each new tab so its name is exactly the page name in lowercase: `index`, `about`, `visit`, `events`, `library`, `photos`, `contact` (no `.csv` at the end).
+4. Click **Share**, set **General access** to **Anyone with the link** and **Viewer**. Copy the link and send it to the maintainer once.
+5. To change a word, open the tab for that page, find the row by the English text in the `en` column, type the new words in the `bn`, `th` or `si` column, and press Enter. Google Sheets saves the change by itself. Reload the page to see it.
+6. Keep the header row and the `key` column as they are. Do not delete or move the `key` column.
+
+**Developer steps (one time)**
+
+1. Get the spreadsheet link from the client. Copy the ID (the text between `/d/` and `/edit` in the link).
+2. Put the ID in `assets/js/translations.js`: `var SHEET_ID = '...';`.
+3. Open one translated page (for example `bn/index.html`) and one English page. Check that the translated page shows the sheet words and the English page does not change.
+
+**Notes**
+
+- The sheet must be shared as **Anyone with the link → Viewer**. Give edit access only to the temple account and the translators.
+- The site reads the sheet through Google's public chart API (`/gviz/tq`). No API key or account is used, and the site never writes to the sheet.
+- `data-page="..."` on the `translations.js` script tag picks the sheet tab. `data-t="page-001"` on an element is its key. `data-t-attr="content"` on a meta tag means "replace this attribute, not the text".
+- When new text is added to a translated page, give the element a new `data-t` key in the same place in `bn/`, `th/` and `si/`, and add the matching row to the sheet.
+- The CSV files in `translations/` are the starting template. The site does not read them.
+
 ## Livestream
 
 The home page has a livestream section (`#livestream`), below the weekly schedule. It is connected to the temple YouTube channel **Sadhananda Vante** (`https://www.youtube.com/channel/UC92PACOK-sjWZtdnkxwoxUw`, handle `@SadhanandaVante`, channel ID `UC92PACOK-sjWZtdnkxwoxUw`).
@@ -60,7 +96,9 @@ The iframe for that is:
 
 - `assets/css/styles.css` — all styles
 - `assets/js/script.js` — mobile menu, today's schedule highlight, scroll reveal, translated button labels
+- `assets/js/translations.js` — loads the hand-typed translations from the Google Sheet (when connected)
 - `assets/images/` — photos and favicon
+- `translations/` — CSV templates (one per page) for the Google Sheet tabs
 - `bn/`, `th/`, `si/` — Bengali, Thai and Sinhala copies of the 7 pages
 
 The site is plain HTML, CSS and JavaScript. There is no build step.
@@ -143,7 +181,7 @@ The client uploads photos to the temple Facebook page, as she does now. A free S
 
 - Online gifts use the CanadaHelps page. The site only links to CanadaHelps and never collects or stores card details.
 - Do not add a card form or password/API keys to these files. Everything in a static site is public.
-- The site has no login or upload feature. The client uploads PDFs in Google Drive and photos on Facebook or SnapWidget. The site only embeds public links, and no API keys go into these files.
+- The site has no login or upload feature. The client uploads PDFs in Google Drive, photos on Facebook or SnapWidget, and translations in a shared Google Sheet. The site only reads public links, and no API keys go into these files.
 - External links use `rel="noopener"`.
 
 ## Domain and email (GoDaddy)
