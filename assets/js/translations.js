@@ -14,7 +14,7 @@
   'use strict';
 
   // Paste the spreadsheet ID from the sheet link (the text between /d/ and /edit) here.
-  var SHEET_ID = '1zuKX3tuQD2zmw8PHGj7JUGzfrtghRbEY';
+  var SHEET_ID = '1idizKXvPaAwk_zG0eXQiGOR1Rlf_G7gh';
 
   var doc = document;
   var lang = (doc.documentElement.getAttribute('lang') || '').toLowerCase();
