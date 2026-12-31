@@ -2,6 +2,8 @@
 
 Website for the **Sadhananda Buddhist Vihara** in Regina, Saskatchewan, Canada.
 
+Live site: `https://sadhanandabuddhistvihara.com/` (GitHub Pages). The old address `https://huerTz0.github.io/SBV-Website/` redirects to the domain.
+
 ## Pages
 
 - `index.html` — Home
@@ -22,7 +24,7 @@ The site is in English at the root (`index.html`, `about.html`, ...). Bengali, T
 - `assets/js/script.js` reads the menu and animation button words from `data-open-label`, `data-close-label`, `data-on-label` and `data-off-label` on the buttons, so the script works in every language.
 - The Google Calendar, Google Drive library, photos, map and livestream are shared by all languages. Change them in all 4 language files of the page (for example `index.html`, `bn/index.html`, `th/index.html`, `si/index.html`).
 - When the English text changes, change the same text in `bn/`, `th/` and `si/` too. Do not edit only one language.
-- The Bengali, Thai and Sinhala text was translated from the English. Ask a native speaker of each language to check the wording before the site goes public.
+- The Bengali, Thai and Sinhala text was translated from the English. Ask a native speaker of each language to check the wording.
 
 ## Manual translations (Google Sheet)
 
@@ -48,9 +50,11 @@ The Bengali, Thai and Sinhala pages are hand-written in `bn/`, `th/` and `si/`. 
 
 **Developer steps (one time)**
 
-1. Get the spreadsheet link from the client. Copy the ID (the text between `/d/` and `/edit` in the link).
-2. Put the ID in `assets/js/translations.js`: `var SHEET_ID = '...';`.
-3. Open one translated page (for example `bn/index.html`) and one English page. Check that the translated page shows the sheet words and the English page does not change.
+This is done. The connected sheet is the temple's `SBV Website Translations` spreadsheet, ID `1idizKXvPaAwk_zG0eXQiGOR1Rlf_G7gh`. It is set in `assets/js/translations.js`:
+   ```js
+   var SHEET_ID = '1idizKXvPaAwk_zG0eXQiGOR1Rlf_G7gh';
+   ```
+To connect a different sheet, copy its ID (the text between `/d/` and `/edit` in the link) into `SHEET_ID`. Then open one translated page (for example `bn/index.html`) and one English page. Check that the translated page shows the sheet words and the English page does not change.
 
 **Notes**
 
@@ -99,13 +103,20 @@ The iframe for that is:
 - `assets/js/translations.js` — loads the hand-typed translations from the Google Sheet (when connected)
 - `assets/images/` — photos and favicon
 - `translations/` — `SBV-Website-Translations.xlsx`, the starting spreadsheet for the Google Sheet (7 tabs, one per page)
+- `CNAME` — the custom domain for GitHub Pages (`sadhanandabuddhistvihara.com`)
 - `bn/`, `th/`, `si/` — Bengali, Thai and Sinhala copies of the 7 pages
 
 The site is plain HTML, CSS and JavaScript. There is no build step.
 
-## Pending content
+## Client-managed content
 
-- **Photos:** `photos.html` shows the photos from the public Google Drive folder "Photos and Videos" (`1Gaq1-oyniTZMKmD5-SVEwgR-sqY_dL1h`). The client uploads photos to the folder and the gallery updates by itself. See "Photo gallery (Google Drive folder)". Only publish photos the temple allows us to share.
+The client updates these by herself. No code edit is needed. The site reads the public links and updates by itself.
+
+- **Events:** Google Calendar (`sadhananda.vihara@gmail.com`). See "Google Calendar".
+- **Library PDFs:** Google Drive folder "Library PDFs" (`1CW89kkKnZVqNDubVgXVNpX6GErds-_Xq`). See "Library PDFs (Google Drive folder)".
+- **Photos:** Google Drive folder "Photos and Videos" (`1Gaq1-oyniTZMKmD5-SVEwgR-sqY_dL1h`). See "Photo gallery (Google Drive folder)". Only publish photos the temple allows us to share.
+- **Translations:** Google Sheet `SBV Website Translations` (`1idizKXvPaAwk_zG0eXQiGOR1Rlf_G7gh`). See "Manual translations (Google Sheet)".
+- **Livestream:** YouTube channel Sadhananda Vante. See "Livestream".
 
 ## Google Calendar
 
@@ -206,13 +217,13 @@ The site is set up for GitHub Pages with the `CNAME` file in the repo root:
 sadhanandabuddhistvihara.com
 ```
 
-In GoDaddy DNS (nameservers stay `ns69.domaincontrol.com` and `ns70.domaincontrol.com`):
+These DNS changes are done. In GoDaddy DNS (nameservers stay `ns69.domaincontrol.com` and `ns70.domaincontrol.com`):
 
 - Delete the two default `A` records for `@` (`15.197.148.33` and `3.33.130.190`). Add four `A` records for `@` to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
 - Change the `CNAME` record for `www` from `@` to `huerTz0.github.io`.
 - Remove any GoDaddy domain forwarding (forwarding overrides the DNS records).
 
-Then in the repo, open **Settings → Pages**. Wait until the custom domain shows `sadhanandabuddhistvihara.com` with a green check, then tick **Enforce HTTPS**. The certificate can take up to 24 hours.
+This is done. The site is live at `https://sadhanandabuddhistvihara.com/` and `http://` redirects to `https://`. GitHub Pages serves the site from the `CNAME` file. The certificate is from Let's Encrypt for `sadhanandabuddhistvihara.com` and `www.sadhanandabuddhistvihara.com`, and it renews by itself. In the repo, **Settings → Pages** shows the custom domain with a green check.
 
 If the client adds email to the domain later, add the email provider's `MX`, `SPF`, `DKIM` and `DMARC` records in GoDaddy. Do not change the domain's name servers.
 
