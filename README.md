@@ -186,6 +186,7 @@ Test in a private browser window (not signed in to Google). The button below the
 - The embedded folder view is an old, undocumented Google address. It can change or fail in some browsers. Keep the button fallback in mind.
 - The grid shows the file names under the thumbnails. A click on a photo or video opens it on Google Drive in a new tab.
 - Only publish photos the temple allows us to share.
+- The Drive button text is in the `photos` tab under key `photos-042` (`en`: "Open the photos folder on Google Drive", plus `bn`, `th`, `si`). Rows `photos-020` and `photos-021` (captions of the removed photos) are not used any more and can be deleted from the sheet.
 - To add a photo by hand instead, put the file in `assets/images/` (or `assets/images/gallery/`) and add a `figure` to a `.photo-grid` div in `photos.html`. Keep each file under about 500 KB.
 
 ## Donations and security
