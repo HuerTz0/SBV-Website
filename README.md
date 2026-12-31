@@ -186,12 +186,25 @@ The client uploads photos to the temple Facebook page, as she does now. A free S
 
 ## Domain and email (GoDaddy)
 
-The client uses a GoDaddy domain. To point it at GitHub Pages:
+The client uses the GoDaddy domain `sadhanandabuddhistvihara.com`. The domain has no email, so no `MX` records must be kept.
 
-- In the repo: **Settings → Pages → Custom domain**.
-- In GoDaddy DNS, add a `CNAME` record for `www` to `<github-username>.github.io`, and four `A` records for `@` to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
-- Keep all existing email records (`MX`, `SPF`, `DKIM`, `DMARC`). Do not change the domain's name servers.
-- After DNS updates, tick **Enforce HTTPS**.
+The site is set up for GitHub Pages with the `CNAME` file in the repo root:
+
+```text
+sadhanandabuddhistvihara.com
+```
+
+In GoDaddy DNS (nameservers stay `ns69.domaincontrol.com` and `ns70.domaincontrol.com`):
+
+- Delete the two default `A` records for `@` (`15.197.148.33` and `3.33.130.190`). Add four `A` records for `@` to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+- Change the `CNAME` record for `www` from `@` to `huerTz0.github.io`.
+- Remove any GoDaddy domain forwarding (forwarding overrides the DNS records).
+
+Then in the repo, open **Settings → Pages**. Wait until the custom domain shows `sadhanandabuddhistvihara.com` with a green check, then tick **Enforce HTTPS**. The certificate can take up to 24 hours.
+
+If the client adds email to the domain later, add the email provider's `MX`, `SPF`, `DKIM` and `DMARC` records in GoDaddy. Do not change the domain's name servers.
+
+All links in the site are relative, so the site works on both `https://huerTz0.github.io/SBV-Website/` and `https://sadhanandabuddhistvihara.com/`. The translation sheet allows reads from the custom domain too, because Google returns the `Origin` it receives.
 
 ## Details to confirm with the client
 
