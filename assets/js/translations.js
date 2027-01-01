@@ -1,14 +1,13 @@
 /*
  * Manual translations from a Google Sheet.
  *
- * The Bengali, Thai and Sinhala pages keep their text in the HTML. When a
- * Google Sheet is connected, this script replaces the text with the words
- * typed in the sheet by the temple or a volunteer. English pages are not
- * changed. If the sheet does not load, or a cell is empty, the page keeps
- * its own text.
+ * Every page (English, Bengali, Thai and Sinhala) keeps its text in the HTML.
+ * When a Google Sheet is connected, this script replaces the text with the
+ * words typed in the sheet by the temple or a volunteer. If the sheet does
+ * not load, or a cell is empty, the page keeps its own text.
  *
  * Setup (one time): see "Manual translations (Google Sheet)" in README.md.
- * Columns in each tab: key, en, bn, th, si. The en column is for reference.
+ * Columns in each tab: key, en, bn, th, si. The en column changes English pages.
  */
 (function () {
   'use strict';
@@ -18,7 +17,7 @@
 
   var doc = document;
   var lang = (doc.documentElement.getAttribute('lang') || '').toLowerCase();
-  var FALLBACK_COLUMN = { bn: 2, th: 3, si: 4 };
+  var FALLBACK_COLUMN = { en: 1, bn: 2, th: 3, si: 4 };
   if (!SHEET_ID || !(lang in FALLBACK_COLUMN) || !window.fetch) return;
 
   var script = doc.currentScript || doc.querySelector('script[data-page]');
