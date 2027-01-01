@@ -28,14 +28,14 @@ The site is in English at the root (`index.html`, `about.html`, ...). Bengali, T
 
 ## Manual translations (Google Sheet)
 
-The English, Bengali, Thai and Sinhala pages get their text from a Google Sheet. The temple or a volunteer can change the words of all four languages in the sheet, without touching code or calling a developer. The HTML files only hold the page structure and the `data-t` keys; they do not contain the page text. The sheet is the only source of the words.
+The English, Bengali, Thai and Sinhala pages are hand-written in the HTML files. The temple or a volunteer can change the words of all four languages in a Google Sheet, without touching code or calling a developer. Each page keeps its own text in the HTML; a connected sheet overrides it.
 
 **How it works**
 
 - One Google Sheet, one tab per page. Tab names must be `index`, `about`, `visit`, `events`, `library`, `photos`, `contact`.
 - Each tab has five columns: `key`, `en`, `bn`, `th`, `si`. Type the new words in the `en`, `bn`, `th` or `si` cell. The `en` column changes the English pages. The other columns change the Bengali, Thai and Sinhala pages. Do not change the `key` column.
-- `assets/js/translations.js` reads the sheet when any page opens and puts the cell words in place. A changed cell shows on the next page load. The sheet request is not cached, so a reload gets the current sheet.
-- An empty cell shows blank text on the page. If the sheet cannot load, the page shows: "This page could not load its text. Please reload the page." The page has no other text to fall back on.
+- `assets/js/translations.js` reads the sheet when any page opens and puts the cell words in place. A changed cell shows on the next page load.
+- If the sheet is offline, or a cell is empty, the page keeps the text it had in the HTML. The sheet can only replace text; it cannot make a page blank.
 - The sheet covers visible page text plus the page title and meta description. Phone number, address, email, and the names of the monks and committee stay in the HTML.
 - Text that is the same in all four languages (for example the address and the phone number) is not in the sheet.
 
@@ -45,7 +45,7 @@ The English, Bengali, Thai and Sinhala pages get their text from a Google Sheet.
 2. Upload `SBV-Website-Translations.xlsx` from the `translations/` folder in the site files to Google Drive (or open the folder in Drive if it is already there). Right-click the file and choose **Open with → Google Sheets**.
 3. In Google Sheets, click **File → Save as Google Sheets**. Name the copy `SBV Website Translations`. The file already has the 7 tabs named `index`, `about`, `visit`, `events`, `library`, `photos`, `contact`. Do not rename or move the tabs.
 4. Click **Share**, set **General access** to **Anyone with the link** and **Viewer**. Copy the link and send it to the maintainer once.
-5. To change a word, open the tab for that page, find the row by the English text in the `en` column, type the new words in the `en`, `bn`, `th` or `si` column, and press Enter. Google Sheets saves the change by itself. Reload the page to see it. If you clear a cell, that text becomes blank on the page.
+5. To change a word, open the tab for that page, find the row by the English text in the `en` column, type the new words in the `en`, `bn`, `th` or `si` column, and press Enter. Google Sheets saves the change by itself. Reload the page to see it.
 6. Keep the header row and the `key` column as they are. Do not delete or move the `key` column.
 
 **Developer steps (one time)**
@@ -61,9 +61,8 @@ To connect a different sheet, copy its ID (the text between `/d/` and `/edit` in
 - The sheet must be shared as **Anyone with the link → Viewer**. Give edit access only to the temple account and the translators.
 - The site reads the sheet through Google's public chart API (`/gviz/tq`). No API key or account is used, and the site never writes to the sheet.
 - `data-page="..."` on the `translations.js` script tag picks the sheet tab. `data-t="page-001"` on an element is its key. `data-t-attr="content"` on a meta tag means "replace this attribute, not the text".
-- When new text is added to a page, give the element a new `data-t` key in the same place in all four language files (`index.html`, `bn/index.html`, `th/index.html`, `si/index.html`), and add the matching row to the sheet. The `en` column must hold the English text. Do not put text inside `data-t` elements in the HTML; the page shows nothing until the sheet has that row.
+- When new text is added to a page, give the element a new `data-t` key in the same place in all four language files (`index.html`, `bn/index.html`, `th/index.html`, `si/index.html`), and add the matching row to the sheet. The `en` column must hold the English text.
 - `SBV-Website-Translations.xlsx` in `translations/` is the starting template. The site does not read it; the site reads the Google Sheet.
-- The live sheet has no `contact-048` row yet (the wheelchair-accessible parking and washroom sentence on the Contact page). That one sentence still has text in HTML so it does not disappear. Add the `contact-048` row from the xlsx file to the live sheet to make it come from the sheet too.
 
 ## Livestream
 
