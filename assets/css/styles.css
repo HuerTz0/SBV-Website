@@ -898,7 +898,7 @@ ul {
   color: var(--ink);
 }
 
-.check-list span {
+.check-list div span {
   display: block;
   margin-top: 3px;
   font-size: 0.95rem;
@@ -913,6 +913,10 @@ ul {
   background: var(--gold-pale);
   border: 1px solid rgba(185, 125, 34, 0.3);
   color: var(--maroon);
+}
+
+.icon-badge svg {
+  display: block;
 }
 
 /* Cards ------------------------------------------------------------------ */
