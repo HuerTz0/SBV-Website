@@ -66,6 +66,7 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
+        <div class="hero-grid">
         <div class="hero-content">
           <p class="eyebrow eyebrow-light" data-t="index-014">วัดพุทธเถรวาท · รีไจนา, รัฐซัสแคตเชวัน</p>
           <h1 data-t="index-015">สถานที่แห่งความสงบใจกลางเมืองรีไจนา</h1>
@@ -88,6 +89,14 @@
               <span><strong>1401 Robinson Street</strong> <span data-t="index-023">รีไจนา, SK</span></span>
             </div>
           </div>
+        </div>
+        <aside class="hero-events" aria-labelledby="hero-events-title" data-label-all-day="ตลอดวัน" data-label-no-events="ยังไม่มีกิจกรรมที่จะมาถึงในขณะนี้" data-label-error="โปรดดูกิจกรรมและปฏิทินสำหรับวันที่ล่าสุด" data-label-ends="สิ้นสุด" data-label-temple-event="กิจกรรมของวัด">
+          <h2 class="hero-events-title" id="hero-events-title">กิจกรรมที่จะมาถึง</h2>
+          <ul class="hero-events-list" data-events-list>
+            <li class="hero-events-status">กำลังโหลดกิจกรรม…</li>
+          </ul>
+          <a class="hero-events-link" href="events.html">ดูกิจกรรมและปฏิทิน <span aria-hidden="true">→</span></a>
+        </aside>
         </div>
       </div>
     </section>
@@ -338,5 +347,6 @@
 
   <script src="../assets/js/script.js?v=3"></script>
   <script src="../assets/js/translations.js?v=2" data-page="index"></script>
+  <script src="../assets/js/hero-events.js?v=2"></script>
 </body>
 </html>

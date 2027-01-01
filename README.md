@@ -125,7 +125,7 @@ The home page hero shows the next 3 upcoming events from the temple calendar. Th
 Google's iCal feed does not allow browser reads from another site, so the script uses a public CORS proxy (`proxy.cors.dev`, with
 `api.allorigins.win` as a fallback). The request contains only the public calendar address and public event data. Add, change or
 delete events in Google Calendar and the card updates on the next page load. If both proxies fail, or there are no upcoming events,
-the card shows a short message and the link to the Events page stays. This card is only on the English home page (`index.html`).
+the card shows a short message and the link to the Events page stays. The card is on all four home pages (`index.html`, `bn/index.html`, `th/index.html`, `si/index.html`). Its labels and date format follow the page language.
 
 The client updates events in Google Calendar, so no site edits are needed for each event.
 

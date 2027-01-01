@@ -216,7 +216,7 @@
     return rule;
   }
 
-  function parseIcsEvents(text) {
+  function parseIcsEvents(text, fallbackTitle) {
     var lines = String(text || '').replace(/\r?\n[ \t]/g, '').split(/\r?\n/);
     var events = [];
     var inEvent = false;
@@ -244,7 +244,7 @@
       if (!(durationMs > 0)) durationMs = ds.allDay ? DAY_MS : 0;
 
       var summaryProp = get('SUMMARY');
-      var title = unescapeText(summaryProp ? summaryProp.value : '').trim() || 'Temple event';
+      var title = unescapeText(summaryProp ? summaryProp.value : '').trim() || fallbackTitle || 'Temple event';
       var exdates = {};
       getAll('EXDATE').forEach(function (prop) {
         String(prop.value || '').split(',').forEach(function (v) {
@@ -335,11 +335,11 @@
     return events;
   }
 
-  function nextEvents(text, nowMs) {
+  function nextEvents(text, nowMs, labels) {
     if (nowMs == null) nowMs = Date.now();
     var nowParts = getPartsInZone(nowMs, REGINA);
     var todayStart = zonedToUtc(nowParts.y, nowParts.m, nowParts.d, 0, 0, 0, REGINA);
-    var events = parseIcsEvents(text).filter(function (ev) {
+    var events = parseIcsEvents(text, labels && labels.templeEvent).filter(function (ev) {
       return ev.startMs >= todayStart && ev.endMs > nowMs;
     });
     events.sort(function (a, b) {
@@ -357,10 +357,57 @@
   var list = document.querySelector('[data-events-list]');
   if (!list) return;
 
-  var monthFmt = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
-  var weekdayFmt = new Intl.DateTimeFormat('en-US', { weekday: 'long', timeZone: REGINA });
-  var timeFmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: REGINA });
-  var dayFmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: REGINA });
+  var card = list.closest ? list.closest('.hero-events') : null;
+  var getLabel = function (name, fallback) {
+    var value = card ? card.getAttribute('data-label-' + name) : '';
+    return value ? value : fallback;
+  };
+  var labels = {
+    allDay: getLabel('all-day', 'All day'),
+    noEvents: getLabel('no-events', 'No upcoming events are listed right now.'),
+    error: getLabel('error', 'See the events calendar for the latest dates.'),
+    ends: getLabel('ends', 'ends'),
+    templeEvent: getLabel('temple-event', 'Temple event')
+  };
+  var pageLang = (document.documentElement.getAttribute('lang') || 'en').toLowerCase();
+  var L10N = {
+    en: {
+      months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      weekdays: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      time: function (p) {
+        var h = p.H % 12; if (h === 0) h = 12;
+        return h + ':' + pad(p.M) + ' ' + (p.H < 12 ? 'AM' : 'PM');
+      }
+    },
+    bn: {
+      months: ['জানু', 'ফেব', 'মার্চ', 'এপ্রি', 'মে', 'জুন', 'জুলা', 'আগ', 'সেপ্টে', 'অক্টো', 'নভে', 'ডিসে'],
+      weekdays: ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'],
+      time: function (p) {
+        var h = p.H % 12; if (h === 0) h = 12;
+        var word = p.H < 12 ? 'সকাল' : (p.H < 16 ? 'দুপুর' : (p.H < 18 ? 'বিকাল' : 'সন্ধ্যা'));
+        return word + ' ' + h + ':' + pad(p.M);
+      }
+    },
+    th: {
+      months: ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'],
+      weekdays: ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'],
+      time: function (p) {
+        return pad(p.H) + ':' + pad(p.M) + ' น.';
+      }
+    },
+    si: {
+      months: ['ජන', 'පෙබ', 'මාර්', 'අප්‍රේ', 'මැයි', 'ජූනි', 'ජූලි', 'අගෝ', 'සැප්', 'ඔක්', 'නොවැ', 'දෙසැ'],
+      weekdays: ['ඉරිදා', 'සඳුදා', 'අඟහරුවාදා', 'බදාදා', 'බ්‍රහස්පතින්දා', 'සිකුරාදා', 'සෙනසුරාදා'],
+      time: function (p) {
+        var h = p.H % 12; if (h === 0) h = 12;
+        return (p.H < 12 ? 'පෙ.ව.' : 'ප.ව.') + ' ' + h + ':' + pad(p.M);
+      }
+    }
+  };
+  var l10n = L10N[pageLang] || L10N.en;
+  function monthDay(parts) {
+    return l10n.months[parts.m - 1] + ' ' + parts.d;
+  }
 
   function setStatus(message) {
     list.textContent = '';
@@ -373,32 +420,23 @@
   function render(events) {
     list.textContent = '';
     if (!events.length) {
-      setStatus('No upcoming events are listed right now.');
+      setStatus(labels.noEvents);
       return;
     }
     events.forEach(function (ev) {
-      var dateParts;
-      if (ev.allDay) {
-        dateParts = { y: ev.y, m: ev.m, d: ev.d };
-      } else {
-        var p = getPartsInZone(ev.startMs, REGINA);
-        dateParts = { y: p.y, m: p.m, d: p.d };
-      }
+      var startParts = ev.allDay ? ev : getPartsInZone(ev.startMs, REGINA);
+      var dateParts = { y: startParts.y, m: startParts.m, d: startParts.d };
       var dateObj = new Date(Date.UTC(dateParts.y, dateParts.m - 1, dateParts.d));
-      var weekday = ev.allDay
-        ? new Intl.DateTimeFormat('en-US', { weekday: 'long', timeZone: 'UTC' }).format(dateObj)
-        : weekdayFmt.format(new Date(ev.startMs));
+      var weekday = l10n.weekdays[dateObj.getUTCDay()];
       var timeLine;
       if (ev.allDay) {
-        timeLine = 'All day';
+        timeLine = labels.allDay;
       } else {
-        var startTime = timeFmt.format(new Date(ev.startMs));
-        var endTime = ev.endMs > ev.startMs ? timeFmt.format(new Date(ev.endMs)) : '';
-        var endParts = getPartsInZone(ev.endMs, REGINA);
-        var endDateObj = new Date(Date.UTC(endParts.y, endParts.m - 1, endParts.d));
-        var endDate = endFmt(endParts, endDateObj);
+        var startTime = l10n.time(getPartsInZone(ev.startMs, REGINA));
+        var endTime = ev.endMs > ev.startMs ? l10n.time(getPartsInZone(ev.endMs, REGINA)) : '';
+        var endDate = monthDay(getPartsInZone(ev.endMs, REGINA));
         timeLine = startTime + (endTime ? ' – ' + endTime : '') +
-          (endDate !== dayFmt.format(new Date(ev.startMs)) ? ' · ends ' + endDate : '');
+          (endDate !== monthDay(dateParts) ? ' · ' + labels.ends + ' ' + endDate : '');
       }
 
       var item = document.createElement('li');
@@ -409,7 +447,7 @@
       date.setAttribute('datetime', dateParts.y + '-' + pad(dateParts.m) + '-' + pad(dateParts.d));
       var month = document.createElement('span');
       month.className = 'hero-events-month';
-      month.textContent = monthFmt.format(dateObj);
+      month.textContent = l10n.months[dateParts.m - 1];
       var day = document.createElement('span');
       day.className = 'hero-events-day';
       day.textContent = String(dateParts.d);
@@ -431,10 +469,6 @@
       item.appendChild(info);
       list.appendChild(item);
     });
-  }
-
-  function endFmt(parts, dateObj) {
-    return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(dateObj);
   }
 
   function load() {
@@ -459,8 +493,8 @@
   }
 
   load().then(function (text) {
-    render(nextEvents(text));
+    render(nextEvents(text, Date.now(), labels));
   }).catch(function () {
-    setStatus('See the events calendar for the latest dates.');
+    setStatus(labels.error);
   });
 })();
