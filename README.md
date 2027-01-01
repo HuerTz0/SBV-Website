@@ -177,7 +177,7 @@ The client keeps the temple photos in a public Google Drive folder named **Photo
 - Folder link: `https://drive.google.com/drive/folders/1Gaq1-oyniTZMKmD5-SVEwgR-sqY_dL1h`
 - Folder ID: `1Gaq1-oyniTZMKmD5-SVEwgR-sqY_dL1h`
 - The page has a Drive embed (`#grid` view) in `.library-frame` and a button below it that opens the folder. The Facebook button stays as a backup.
-- The two site photos (`community.jpg`, `monks.jpg`) are still on the home and about pages. The Photos page uses only the Drive folder now.
+- The Photos page shows two manual photos (`assets/images/gallery/monks-offering-1.jpg` and `monks-offering-2.jpg`) in a two-column `.photo-grid` above the Drive embed, then the Drive folder. The home and about pages still use `community.jpg` and `monks.jpg`.
 
 **Client steps**
 
@@ -205,7 +205,8 @@ Test in a private browser window (not signed in to Google). The button below the
 - The grid shows the file names under the thumbnails. A click on a photo or video opens it on Google Drive in a new tab.
 - Only publish photos the temple allows us to share.
 - The Drive button text is in the `photos` tab under key `photos-042` (`en`: "Open the photos folder on Google Drive", plus `bn`, `th`, `si`). Rows `photos-020` and `photos-021` (captions of the removed photos) are not used any more and can be deleted from the sheet.
-- To add a photo by hand instead, put the file in `assets/images/` (or `assets/images/gallery/`) and add a `figure` to a `.photo-grid` div in `photos.html`. Keep each file under about 500 KB.
+- To add a photo by hand instead, put a resized JPG under about 500 KB in `assets/images/gallery/` and add a `figure` with an `alt` text to the `.photo-grid` in all four Photos pages (`photos.html`, `bn/photos.html`, `th/photos.html`, `si/photos.html`). The two offering photos have no captions; their `alt` text is in each page.
+- The offering photos come from `DSC_5739.JPG` and `DSC_5741.JPG`. They were resized to 1600 px wide, and their EXIF data was removed. The large original files are still in `assets/images/`; do not commit them to the site.
 
 ## Donations and security
 
