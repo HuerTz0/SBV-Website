@@ -120,6 +120,13 @@ The client updates these by herself. No code edit is needed. The site reads the 
 
 ## Google Calendar
 
+The home page hero shows the next 3 upcoming events from the temple calendar. The card reads the public iCal feed
+(`https://calendar.google.com/calendar/ical/sadhananda.vihara%40gmail.com/public/basic.ics`) with `assets/js/hero-events.js`.
+Google's iCal feed does not allow browser reads from another site, so the script uses a public CORS proxy (`proxy.cors.dev`, with
+`api.allorigins.win` as a fallback). The request contains only the public calendar address and public event data. Add, change or
+delete events in Google Calendar and the card updates on the next page load. If both proxies fail, or there are no upcoming events,
+the card shows a short message and the link to the Events page stays. This card is only on the English home page (`index.html`).
+
 The client updates events in Google Calendar, so no site edits are needed for each event.
 
 1. In Google Calendar, open **Settings** for the temple calendar.
